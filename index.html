@@ -57,21 +57,28 @@ const songs = [
  {title:"O Leãozinho",artist:"Caetano Veloso",lyric:"“Caminhando sob o Sol”",profile:"Você é um sentimental assumido ou um sentimental disfarçado de pessoa racional. Tem carinho pelos pequenos gestos e acredita que o amor está nos detalhes. Um perigo para quem não quer se apegar."},
  {title:"Meteoro",artist:"Luan Santana",lyric:"“Te dei o Sol, te dei o Mar”",profile:"Você não faz nada pela metade. Quando gosta, gosta muito; quando se apaixona, já imaginou até o nome dos filhos. Intensidade é seu sobrenome. Terapia e moderação são possibilidades a considerar."}
 ];
-let current=[],winners=[],roundNo=1,matchNo=0,total=0,history=[],champion=null;
+let remaining=[],total=0,history=[],champion=null;
 const $=id=>document.getElementById(id);
 function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function spotify(s){return "https://open.spotify.com/search/"+encodeURIComponent(s.title+" "+s.artist)}
-function start(){current=shuffle(songs);winners=[];roundNo=1;matchNo=0;total=0;history=[];champion=null;$("intro").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");render()}
+function start(){remaining=shuffle(songs);champion=remaining.shift();total=0;history=[];$("intro").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");render()}
 function render(){
- if(current.length===1){champion=current[0];finish();return}
- const a=current[matchNo*2],b=current[matchNo*2+1];
- $("counter").textContent=`DECISÃO ${total+1} DE 15`;
+ if(remaining.length===0){finish();return}
+ const a=champion,b=remaining[0];
+ $("counter").textContent=`DUELO ${total+1} DE 15`;
  $("bar").style.width=(total/15*100)+"%";
- $("round").textContent=roundNo===1?"OITAVAS DE FINAL":roundNo===2?"QUARTAS DE FINAL":roundNo===3?"SEMIFINAL":"FINAL";
- $("duel").innerHTML=[a,b].map((s,i)=>`<article class="song"><div class="num">CONCORRENTE ${i+1}</div><h2>${s.title}</h2><div class="artist">${s.artist}</div><div class="lyric">${s.lyric}</div><a href="${spotify(s)}" target="_blank" rel="noopener">♫ Encontrar no Spotify ↗</a><button class="pick" data-pick="${i}">Essa merece avançar</button></article>`).join("");
+ $("round").textContent="A CAMPEÃ DEFENDE O TÍTULO";
+ $("duel").innerHTML=[a,b].map((song,i)=>`<article class="song"><div class="num">${i===0?"CAMPEÃ ATUAL 👑":"NOVA DESAFIANTE"}</div><h2>${song.title}</h2><div class="artist">${song.artist}</div><div class="lyric">${song.lyric}</div><a href="${spotify(song)}" target="_blank" rel="noopener">♫ Encontrar no Spotify ↗</a><button class="pick" data-pick="${i}">${i===0?"Ela continua!":"Essa assume o trono"}</button></article>`).join("");
  [...$("duel").querySelectorAll("button")].forEach(btn=>btn.addEventListener("click",()=>choose(Number(btn.dataset.pick),a,b)));
 }
-function choose(which,a,b){const win=which===0?a:b,lose=which===0?b:a;history.push(`${win.title} (${win.artist}) venceu ${lose.title} (${lose.artist})`);winners.push(win);matchNo++;total++;if(matchNo>=current.length/2){current=winners;winners=[];matchNo=0;roundNo++}render()}
+function choose(which,a,b){
+ const win=which===0?a:b,lose=which===0?b:a;
+ history.push(`${win.title} (${win.artist}) venceu ${lose.title} (${lose.artist})`);
+ champion=win;
+ remaining.shift();
+ total++;
+ render();
+}
 function finish(){
  $("game").classList.add("hidden");$("result").classList.remove("hidden");
  $("winner").textContent=champion.title;$("winnerArtist").textContent=champion.artist;$("profile").textContent=champion.profile;
