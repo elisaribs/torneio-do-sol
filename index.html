@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17152b">
+<title>Torneio do Sol ☀️</title>
+<style>
+:root{--bg:#17152b;--panel:#24213d;--ink:#fff9ef;--muted:#bcb6cf;--pink:#ff5c91;--yellow:#ffd166;--line:#49435f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#45305b 0,transparent 36%),var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif;min-height:100vh}
+main{width:min(760px,100%);margin:auto;padding:28px 18px 54px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800;color:var(--yellow)}
+h1{font-size:clamp(42px,10vw,72px);line-height:.95;margin:12px 0 16px;letter-spacing:-.06em}h1 span{color:var(--yellow)}p{line-height:1.55;color:var(--muted)}
+.hero{padding:32px 0 20px}.hero p{max-width:560px;font-size:17px}.button{border:0;border-radius:999px;background:var(--yellow);color:#201a32;font-weight:850;font-size:16px;padding:15px 22px;cursor:pointer;box-shadow:0 5px 0 #c68e32}.button:active{transform:translateY(3px);box-shadow:0 2px 0 #c68e32}.secondary{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.progress{font-size:13px;color:var(--muted)}.bar{height:6px;background:#37324f;border-radius:9px;overflow:hidden;margin:10px 0 26px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--yellow));width:0;transition:width .2s}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:14px}.song{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;min-height:300px}.song .num{font-size:11px;color:var(--yellow);font-weight:800;letter-spacing:.12em}.song h2{font-size:23px;line-height:1.08;margin:12px 0 6px}.artist{color:var(--muted);font-size:14px}.lyric{font-family:Georgia,serif;font-style:italic;color:#f6d6e2;font-size:16px;margin:22px 0}.song a{color:var(--yellow);font-size:13px;text-decoration:none;margin-top:auto;margin-bottom:16px}.pick{background:var(--pink);color:white;border:0;border-radius:12px;padding:13px;font-weight:850;font-size:14px;cursor:pointer}
+.center{text-align:center}.roundtag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--yellow);font-size:12px;font-weight:800}.hidden{display:none!important}.result{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:24px;margin:22px 0}.champ{font-size:clamp(30px,7vw,48px);line-height:1.02;margin:12px 0 4px}.profile{font-size:17px;color:var(--ink)}.history{padding-left:20px;color:var(--muted);line-height:1.7;font-size:14px}.foot{font-size:12px;color:#9089a8;margin-top:34px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:560px){main{padding:20px 14px 40px}.duel{grid-template-columns:1fr}.song{min-height:0}.song a{margin-top:0}.hero{padding-top:26px}.top{align-items:flex-start}.song h2{font-size:22px}}
+</style>
+</head>
+<body><main>
+<section id="intro">
+ <div class="eyebrow">um campeonato de gosto duvidoso (ou não)</div>
+ <div class="hero"><h1>TORNEIO<br>DO <span>SOL ☀️</span></h1>
+ <p>16 músicas brasileiras. 15 decisões difíceis. Uma campeã. Escolha a música que merece continuar — e descubra o que isso diz sobre sua personalidade. Não vale pedir ajuda ao júri.</p>
+ <button class="button" id="start">Começar meu torneio ↗</button></div>
+ <p class="foot">Cada partida é sorteada de novo para cada pessoa. Escolha por gosto, memória afetiva ou puro caos.</p>
+</section>
+<section id="game" class="hidden">
+ <div class="top"><div class="eyebrow">Torneio do Sol ☀️</div><div class="progress" id="counter"></div></div>
+ <div class="bar"><i id="bar"></i></div>
+ <div class="center"><span class="roundtag" id="round"></span><p>Qual dessas merece seguir na disputa?</p></div>
+ <div class="duel" id="duel"></div>
+</section>
+<section id="result" class="hidden">
+ <div class="center"><div class="eyebrow">a grande campeã do seu coração</div><div style="font-size:50px;margin-top:12px">🏆</div><div class="champ" id="winner"></div><div class="artist" id="winnerArtist"></div></div>
+ <div class="result"><div class="eyebrow">seu diagnóstico musical</div><p class="profile" id="profile"></p></div>
+ <div class="eyebrow">o caminho até a glória</div><ol class="history" id="history"></ol>
+ <div class="actions"><button class="button" id="share">Compartilhar resultado ↗</button><button class="button secondary" id="again">Jogar de novo</button></div>
+ <p class="foot">Resultado baseado em ciência nenhuma e convicção absoluta.</p>
+</section>
+</main>
+<script>
+const songs = [
+ {title:"O Sol",artist:"Vitor Kley",lyric:"“Ô, Sol, vê se não esquece e me ilumina”",profile:"Você é o otimista profissional. Mesmo quando tudo dá errado, acredita que amanhã vai dar certo. E provavelmente manda mensagem motivacional no grupo."},
+ {title:"O Segundo Sol",artist:"Cássia Eller",lyric:"“Quando o segundo Sol chegar”",profile:"Você não aceita a primeira explicação para nada. Tem espírito questionador, uma certa dramaticidade e acha que a vida sempre pode surpreender. Às vezes, só queria um pouco de paz, mas não nasceu para ser básico."},
+ {title:"Lugar ao Sol",artist:"Charlie Brown Jr.",lyric:"“Buscar o meu lugar ao Sol”",profile:"Você tem uma necessidade crônica de liberdade. Não gosta de regras desnecessárias, desconfia de gente certinha e tem uma playlist que resolve qualquer crise de identidade."},
+ {title:"Trem Azul",artist:"Milton Nascimento",lyric:"“Você pega o trem azul, o Sol na cabeça”",profile:"Você é poesia ambulante. Enxerga beleza onde ninguém está olhando, sente saudade até do que nunca viveu e provavelmente já ficou emocionado olhando pela janela de um ônibus."},
+ {title:"Luz do Sol",artist:"Caetano Veloso",lyric:"“Luz do Sol, que a folha traga e traduz”",profile:"Você tem uma sofisticação natural e sabe disso. Gosta de beleza, ideias, conversas interessantes e de deixar os outros um pouquinho intrigados. Seu defeito é achar que tudo tem uma camada simbólica."},
+ {title:"Quando o Sol Bater na Janela do Teu Quarto",artist:"Legião Urbana",lyric:"“Quando o sol bater na janela do teu quarto”",profile:"Você é o filósofo do grupo. Tem opiniões sobre a vida, a sociedade e o comportamento humano. Às vezes, uma pergunta simples vira uma conversa de três horas sobre a existência."},
+ {title:"Baila Comigo",artist:"Rita Lee",lyric:"“E tomar banho de Sol”",profile:"Você é uma criatura independente, irreverente e ligeiramente indomável. Não nasceu para pedir licença. Tem bom humor, personalidade e uma saudável incapacidade de levar desaforo para casa."},
+ {title:"Lilás",artist:"Djavan",lyric:"“Eu quero ver o pôr do Sol”",profile:"Você é romântico, mas não admite facilmente. Tem gosto apurado, aprecia detalhes e transforma qualquer paquera em um acontecimento cinematográfico. Um pouco exigente? Evidentemente."},
+ {title:"O Sol",artist:"Jota Quest",lyric:"“Pra onde tenha sol, é pra lá que eu vou”",profile:"Você é a pessoa que tenta manter todo mundo animado. Acredita na energia positiva, gosta de estar rodeado de gente e acha que quase tudo pode melhorar com um bom refrão."},
+ {title:"Acima do Sol",artist:"Skank",lyric:"“Um sol acima do Sol”",profile:"Você é o nostálgico cool. Tem uma memória afetiva gigantesca, gosta de revisitar boas histórias e provavelmente considera que certas coisas eram melhores antigamente. E talvez fossem mesmo."},
+ {title:"Enquanto Houver Sol",artist:"Titãs",lyric:"“Enquanto houver sol, enquanto houver sol”",profile:"Você é resistente. Pode reclamar, fazer drama e dizer que desistiu, mas no fundo sempre encontra um jeito de continuar. É a esperança com uma dose considerável de teimosia."},
+ {title:"O Sol Nascerá",artist:"Cartola",lyric:"“Finda a tempestade, o sol nascerá”",profile:"Você tem alma de quem já entendeu algumas coisas sobre a vida. Não precisa de grandes espetáculos, valoriza a simplicidade e sabe que até os dias ruins passam. Um sábio, mas provavelmente atrasado."},
+ {title:"Panis et Circenses",artist:"Os Mutantes",lyric:"“Minha canção iluminada de sol”",profile:"Você não veio ao mundo para seguir o manual. Tem um lado excêntrico, gosta de questionar convenções e provavelmente já foi chamado de estranho por alguém cuja opinião não importa."},
+ {title:"O Barquinho",artist:"João Gilberto",lyric:"“Dia de luz, festa de sol”",profile:"Você é a definição de tranquilidade seletiva. Gosta de conforto, boas companhias e de não precisar explicar nada a ninguém. Seu maior talento é transformar uma terça-feira em férias."},
+ {title:"O Leãozinho",artist:"Caetano Veloso",lyric:"“Caminhando sob o Sol”",profile:"Você é um sentimental assumido ou um sentimental disfarçado de pessoa racional. Tem carinho pelos pequenos gestos e acredita que o amor está nos detalhes. Um perigo para quem não quer se apegar."},
+ {title:"Meteoro",artist:"Luan Santana",lyric:"“Te dei o Sol, te dei o Mar”",profile:"Você não faz nada pela metade. Quando gosta, gosta muito; quando se apaixona, já imaginou até o nome dos filhos. Intensidade é seu sobrenome. Terapia e moderação são possibilidades a considerar."}
+];
+let current=[],winners=[],roundNo=1,matchNo=0,total=0,history=[],champion=null;
+const $=id=>document.getElementById(id);
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function spotify(s){return "https://open.spotify.com/search/"+encodeURIComponent(s.title+" "+s.artist)}
+function start(){current=shuffle(songs);winners=[];roundNo=1;matchNo=0;total=0;history=[];champion=null;$("intro").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");render()}
+function render(){
+ if(current.length===1){champion=current[0];finish();return}
+ const a=current[matchNo*2],b=current[matchNo*2+1];
+ $("counter").textContent=`DECISÃO ${total+1} DE 15`;
+ $("bar").style.width=(total/15*100)+"%";
+ $("round").textContent=roundNo===1?"OITAVAS DE FINAL":roundNo===2?"QUARTAS DE FINAL":roundNo===3?"SEMIFINAL":"FINAL";
+ $("duel").innerHTML=[a,b].map((s,i)=>`<article class="song"><div class="num">CONCORRENTE ${i+1}</div><h2>${s.title}</h2><div class="artist">${s.artist}</div><div class="lyric">${s.lyric}</div><a href="${spotify(s)}" target="_blank" rel="noopener">♫ Encontrar no Spotify ↗</a><button class="pick" data-pick="${i}">Essa merece avançar</button></article>`).join("");
+ [...$("duel").querySelectorAll("button")].forEach(btn=>btn.addEventListener("click",()=>choose(Number(btn.dataset.pick),a,b)));
+}
+function choose(which,a,b){const win=which===0?a:b,lose=which===0?b:a;history.push(`${win.title} (${win.artist}) venceu ${lose.title} (${lose.artist})`);winners.push(win);matchNo++;total++;if(matchNo>=current.length/2){current=winners;winners=[];matchNo=0;roundNo++}render()}
+function finish(){
+ $("game").classList.add("hidden");$("result").classList.remove("hidden");
+ $("winner").textContent=champion.title;$("winnerArtist").textContent=champion.artist;$("profile").textContent=champion.profile;
+ $("history").innerHTML=history.map(x=>`<li>${x}</li>`).join("");$("bar").style.width="100%";
+}
+async function share(){const msg=`☀️ Minha campeã do Torneio do Sol: ${champion.title}, de ${champion.artist}!\n\nMeu diagnóstico musical: ${champion.profile}\n\nAgora quero ver a sua. Faça seu torneio!`;if(navigator.share){try{await navigator.share({title:"Meu Torneio do Sol",text:msg,url:location.href})}catch(e){}}else{try{await navigator.clipboard.writeText(msg+"\n"+location.href);$("share").textContent="Resultado copiado! ✓"}catch(e){prompt("Copie seu resultado:",msg+"\n"+location.href)}}}
+$("start").addEventListener("click",start);$("again").addEventListener("click",start);$("share").addEventListener("click",share);
+</script></body></html>
